@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Naukri — Job Search & Resume Upload</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">Naukri</div>
+        <div class="nav-links">
+            <a href="#jobs">Jobs</a>
+            <a href="#resume">Upload Resume</a>
+            <a href="#about">About</a>
+        </div>
+        <div id="userInfo" class="user-info hidden"></div>
+        <button id="authBtn" class="btn btn-primary">Login / Register</button>
+    </header>
+
+    <section class="hero">
+        <div class="hero-copy">
+            <h1>Find your next dream job</h1>
+            <p>Search jobs by title, skills, company, or location. Upload your resume to apply faster.</p>
+
+            <div class="search-box">
+                <div class="field-group">
+                    <label>Job, skills or company</label>
+                    <input id="jobSearch" type="text" placeholder="e.g. Software Engineer, Sales" />
+                </div>
+                <div class="field-group">
+                    <label>Location</label>
+                    <input id="locationSearch" type="text" placeholder="e.g. Bangalore, Mumbai" />
+                </div>
+                <button id="searchBtn" class="btn btn-secondary">Search Jobs</button>
+            </div>
+        </div>
+        <div class="hero-actions">
+            <div class="highlight-card">
+                <strong>Upload your resume</strong>
+                <p>Instantly apply to jobs and get matched with recruiters.</p>
+                <button id="uploadBtn" class="btn btn-primary">Upload Resume</button>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <section id="jobs" class="section jobs-section">
+            <div class="section-header">
+                <div>
+                    <h2>Popular jobs right now</h2>
+                    <p>Browse recent openings and filter by your search terms.</p>
+                </div>
+                <span id="resultCount">Showing 5 jobs</span>
+            </div>
+
+            <div id="jobList" class="job-grid">
+                <article class="job-card" data-title="Software Engineer" data-location="Bangalore">
+                    <div class="job-card-top">
+                        <h3>Software Engineer</h3>
+                        <span class="chip">Full time</span>
+                    </div>
+                    <p class="company">Acme Technologies</p>
+                    <p class="location">Bangalore, India</p>
+                    <p class="salary">₹ 12 - 18 LPA</p>
+                    <p class="job-desc">Build scalable applications, collaborate with product teams, and optimize backend services.</p>
+                    <div class="job-footer">
+                        <span>2 days ago</span>
+                        <button class="btn btn-tertiary">Apply now</button>
+                    </div>
+                </article>
+
+                <article class="job-card" data-title="Data Analyst" data-location="Mumbai">
+                    <div class="job-card-top">
+                        <h3>Data Analyst</h3>
+                        <span class="chip">Full time</span>
+                    </div>
+                    <p class="company">Prime Insights</p>
+                    <p class="location">Mumbai, India</p>
+                    <p class="salary">₹ 6 - 9 LPA</p>
+                    <p class="job-desc">Analyze business metrics, create dashboards, and support decision-makers with insights.</p>
+                    <div class="job-footer">
+                        <span>Posted 1 day ago</span>
+                        <button class="btn btn-tertiary">Apply now</button>
+                    </div>
+                </article>
+
+                <article class="job-card" data-title="Frontend Developer" data-location="Remote">
+                    <div class="job-card-top">
+                        <h3>Frontend Developer</h3>
+                        <span class="chip">Remote</span>
+                    </div>
+                    <p class="company">Nexa Labs</p>
+                    <p class="location">Remote</p>
+                    <p class="salary">₹ 8 - 14 LPA</p>
+                    <p class="job-desc">Create polished UI experiences using React, TypeScript, and responsive layout techniques.</p>
+                    <div class="job-footer">
+                        <span>Hiring now</span>
+                        <button class="btn btn-tertiary">Apply now</button>
+                    </div>
+                </article>
+
+                <article class="job-card" data-title="HR Executive" data-location="Delhi">
+                    <div class="job-card-top">
+                        <h3>HR Executive</h3>
+                        <span class="chip">Full time</span>
+                    </div>
+                    <p class="company">TalentWave</p>
+                    <p class="location">Delhi, India</p>
+                    <p class="salary">₹ 4 - 7 LPA</p>
+                    <p class="job-desc">Support recruitment, onboarding, and employee engagement activities across teams.</p>
+                    <div class="job-footer">
+                        <span>3 days ago</span>
+                        <button class="btn btn-tertiary">Apply now</button>
+                    </div>
+                </article>
+
+                <article class="job-card" data-title="Digital Marketing Manager" data-location="Hyderabad">
+                    <div class="job-card-top">
+                        <h3>Digital Marketing Manager</h3>
+                        <span class="chip">Full time</span>
+                    </div>
+                    <p class="company">Bright Media</p>
+                    <p class="location">Hyderabad, India</p>
+                    <p class="salary">₹ 10 - 15 LPA</p>
+                    <p class="job-desc">Lead campaigns, manage digital channels, and grow lead generation for top brands.</p>
+                    <div class="job-footer">
+                        <span>1 week ago</span>
+                        <button class="btn btn-tertiary">Apply now</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="resume" class="section resume-section">
+            <div class="section-header">
+                <div>
+                    <h2>Upload your resume</h2>
+                    <p>Get noticed by recruiters and activate job recommendations instantly.</p>
+                </div>
+            </div>
+            <div class="resume-card">
+                <div class="resume-left">
+                    <p>Select your resume file below, then click Upload Resume.</p>
+                    <div class="upload-box">
+                        <label for="resumeFile" class="file-label">Choose resume</label>
+                        <input id="resumeFile" type="file" accept=".pdf,.doc,.docx" />
+                        <span id="resumeName">No file chosen</span>
+                    </div>
+                    <button id="resumeUpload" class="btn btn-primary">Upload Resume</button>
+                </div>
+                <div class="resume-right">
+                    <p><strong>Resume upload tips</strong></p>
+                    <ul>
+                        <li>Use a PDF or Word document</li>
+                        <li>Add your latest work experience</li>
+                        <li>Keep your resume clear and concise</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section about-section">
+            <h2>Why choose this job portal demo?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h3>Fast job search</h3>
+                    <p>Quickly find openings by role and location.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>Resume upload</h3>
+                    <p>Upload your resume to apply faster with one click.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>Recruiter ready</h3>
+                    <p>Present your profile to recruiters immediately.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Naukri Demo. This is a sample page for demonstration only.</p>
+    </footer>
+
+    <div class="modal hidden" id="authModal">
+        <div class="modal-content">
+            <button class="modal-close" id="authClose" aria-label="Close auth modal">×</button>
+            <h2 id="authTitle">Login</h2>
+            <div class="auth-switch">
+                <button type="button" class="auth-tab active" id="loginTab">Login</button>
+                <button type="button" class="auth-tab" id="registerTab">Register</button>
+            </div>
+            <form id="authForm">
+                <div class="auth-field" id="authNameGroup">
+                    <label for="authName">Full name</label>
+                    <input id="authName" type="text" placeholder="Enter your full name" />
+                </div>
+                <div class="auth-field">
+                    <label for="authEmail">Email address</label>
+                    <input id="authEmail" type="email" placeholder="you@example.com" required />
+                </div>
+                <div class="auth-field">
+                    <label for="authPassword">Password</label>
+                    <input id="authPassword" type="password" placeholder="Enter password" required />
+                </div>
+                <button type="submit" class="btn btn-primary" id="authSubmit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
